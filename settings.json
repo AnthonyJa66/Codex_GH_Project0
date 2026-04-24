@@ -1,0 +1,85 @@
+{
+  "server": {
+    "host": "0.0.0.0",
+    "port": 5000,
+    "debug": true
+  },
+  "paths": {
+    "snapshot_dir": "snapshots",
+    "db_path": "data/monitoring.db"
+  },
+  "logging": {
+    "level": "INFO",
+    "file": "logs/app.log"
+  },
+  "cameras": [
+    {
+      "camera_id": "002",
+      "name": "RTSP",
+      "source_type": "rtsp_camera",
+      "rtsp_url": "rtsp://admin:jsjl1340@192.168.1.64:554/h264/ch1/main/av_stream",
+      "enabled": true,
+      "fps_target": 30,
+      "retry_interval_seconds": 5,
+      "max_reconnect_attempts": 0,
+      "resolution": {
+        "width": 1280,
+        "height": 720
+      },
+      "location": "办公室",
+      "nvr_name": "",
+      "nvr_host": "",
+      "nvr_port": 554,
+      "channel_no": "",
+      "username": "admin",
+      "password": "jsjl1340"
+    },
+    {
+      "camera_id": "000",
+      "name": "NVR硬盘录像机接入摄像头",
+      "source_type": "nvr_rtsp",
+      "rtsp_url": "rtsp://admin:cmc.1340@192.168.1.100:554/dac/realplay/68F108CF-522A-4774-A0A7-AC41687839601/MAIN/TCP?streamform=rtp",
+      "enabled": true,
+      "fps_target": 30,
+      "retry_interval_seconds": 5,
+      "max_reconnect_attempts": 0,
+      "resolution": {
+        "width": 1280,
+        "height": 720
+      },
+      "location": "办公室",
+      "nvr_name": "",
+      "nvr_host": "192.168.1.100",
+      "nvr_port": 554,
+      "channel_no": "",
+      "username": "admin",
+      "password": "cmc.1340"
+    }
+  ],
+  "detection": {
+    "confidence": 0.4,
+    "safety_confidence": 0.31,
+    "smoking_confidence": 0.45,
+    "detect_interval_seconds": 0.5,
+    "max_inference_workers": 1
+  },
+  "alarm": {
+    "confirm_counts": {
+      "no_helmet": 2,
+      "no_vest": 2,
+      "smoking": 2
+    },
+    "clear_count": 4,
+    "session_end_grace_seconds": 2.0,
+    "enable_reminder_events": false,
+    "reminder_interval_seconds": 60
+  },
+  "display": {
+    "display_detection_overlay": false
+  },
+  "hik_playback": {
+    "access_url": "ws://192.168.1.100:8090",
+    "username": "admin",
+    "password": "cmc.1340"
+  }
+}
