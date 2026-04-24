@@ -208,11 +208,24 @@
             }
             try {
                 const size = await ensureContainerReady();
+                container.style.width = `${size.width}px`;
+                container.style.height = `${size.height}px`;
                 logger("info", "container size", size);
                 player.JS_Resize(size.width, size.height);
             } catch (error) {
                 logger("warn", "resize skipped", { error: error.message || String(error) });
             }
+        }
+
+        function scheduleResizeSync(delays) {
+            const waitDelays = Array.isArray(delays) && delays.length
+                ? delays
+                : [0, 100, 300, 800];
+            waitDelays.forEach(function (delay) {
+                window.setTimeout(function () {
+                    resize();
+                }, delay);
+            });
         }
 
         function stop() {
@@ -313,6 +326,7 @@
             play,
             stop,
             resize,
+            scheduleResizeSync,
             destroy,
             getWindowIndex: function () {
                 return 0;

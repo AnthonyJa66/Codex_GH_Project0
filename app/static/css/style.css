@@ -291,7 +291,8 @@ body {
     font-weight: 600;
 }
 
-.main-player {
+.main-player,
+.video-stage {
     position: relative;
     flex: 1;
     min-height: calc(100vh - 205px);
@@ -302,21 +303,48 @@ body {
 }
 
 .main-camera-play-window,
-.main-camera-overlay-canvas {
+.main-camera-overlay-canvas,
+.video-player-layer,
+.video-overlay-layer {
     position: absolute;
     inset: 0;
     width: 100%;
     height: 100%;
 }
 
-.main-camera-play-window {
+.main-camera-play-window,
+.video-player-layer {
     z-index: 1;
     background: #02070d;
 }
 
-.main-camera-overlay-canvas {
+.main-camera-overlay-canvas,
+.video-overlay-layer {
     z-index: 3;
     pointer-events: none;
+}
+
+.video-stage {
+    aspect-ratio: 16 / 9;
+    width: 100%;
+    height: auto;
+    background: #000;
+}
+
+#hikPlayerContainer,
+#overlayCanvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+#hikPlayerContainer,
+#hikPlayerContainer > div,
+#hikPlayerContainer canvas,
+#hikPlayerContainer video {
+    width: 100% !important;
+    height: 100% !important;
 }
 
 .main-camera-frame {

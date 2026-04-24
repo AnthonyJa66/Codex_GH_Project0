@@ -34323,3 +34323,44 @@ cv2.error: Unknown C++ exception from OpenCV code
 2026-04-24 11:56:39,932 | INFO | video_monitor.camera.002 | Connecting to stream. camera_id=002 source_type=rtsp_camera url=rtsp://admin:jsjl1340@192.168.1.64:554/h264/ch1/main/av_stream
 2026-04-24 11:56:40,916 | INFO | video_monitor.camera.002 | Connected to stream with target resolution 1280x720.
 2026-04-24 11:56:40,917 | INFO | video_monitor.camera.002 | Camera stream is running.
+2026-04-24 13:51:19,567 | INFO | werkzeug | 127.0.0.1 - - [24/Apr/2026 13:51:19] "[36mGET /snapshots/2026-04-24/RTSP/RTSP_抽烟行为_20260424_111947.jpg HTTP/1.1[0m" 304 -
+2026-04-24 13:51:19,567 | INFO | werkzeug | 127.0.0.1 - - [24/Apr/2026 13:51:19] "GET /snapshots/2026-04-24/RTSP/RTSP_抽烟行为_20260424_130311.jpg HTTP/1.1" 200 -
+2026-04-24 13:51:19,568 | INFO | werkzeug | 127.0.0.1 - - [24/Apr/2026 13:51:19] "[36mGET /snapshots/2026-04-24/NVR硬盘录像机接入摄像头/NVR硬盘录像机接入摄像头_抽烟行为_20260424_111947.jpg HTTP/1.1[0m" 304 -
+2026-04-24 13:51:19,569 | INFO | werkzeug | 127.0.0.1 - - [24/Apr/2026 13:51:19] "[36mGET /snapshots/2026-04-24/NVR硬盘录像机接入摄像头/NVR硬盘录像机接入摄像头_无反光背心+无安全帽_20260424_111939.jpg HTTP/1.1[0m" 304 -
+2026-04-24 13:51:19,571 | INFO | werkzeug | 127.0.0.1 - - [24/Apr/2026 13:51:19] "[36mGET /snapshots/2026-04-24/RTSP/RTSP_无反光背心+无安全帽_20260424_111939.jpg HTTP/1.1[0m" 304 -
+2026-04-24 13:51:19,572 | INFO | werkzeug | 127.0.0.1 - - [24/Apr/2026 13:51:19] "[36mGET /snapshots/2026-04-24/NVR硬盘录像机接入摄像头/NVR硬盘录像机接入摄像头_抽烟行为_20260424_111938.jpg HTTP/1.1[0m" 304 -
+2026-04-24 13:51:19,586 | INFO | werkzeug | 127.0.0.1 - - [24/Apr/2026 13:51:19] "[36mGET /snapshots/2026-04-24/RTSP/RTSP_抽烟行为_20260424_110846.jpg HTTP/1.1[0m" 304 -
+2026-04-24 13:51:19,587 | INFO | werkzeug | 127.0.0.1 - - [24/Apr/2026 13:51:19] "[36mGET /snapshots/2026-04-24/NVR硬盘录像机接入摄像头/NVR硬盘录像机接入摄像头_抽烟行为_20260424_110846.jpg HTTP/1.1[0m" 304 -
+2026-04-24 13:51:19,587 | INFO | werkzeug | 127.0.0.1 - - [24/Apr/2026 13:51:19] "[36mGET /snapshots/2026-04-24/NVR硬盘录像机接入摄像头/NVR硬盘录像机接入摄像头_抽烟行为_20260424_110802.jpg HTTP/1.1[0m" 304 -
+2026-04-24 13:51:19,590 | INFO | werkzeug | 127.0.0.1 - - [24/Apr/2026 13:51:19] "[36mGET /snapshots/2026-04-24/RTSP/RTSP_抽烟行为_20260424_110802.jpg HTTP/1.1[0m" 304 -
+2026-04-24 13:51:19,627 | INFO | werkzeug | 127.0.0.1 - - [24/Apr/2026 13:51:19] "GET /snapshots/2026-04-24/NVR硬盘录像机接入摄像头/NVR硬盘录像机接入摄像头_抽烟行为_20260424_130311.jpg HTTP/1.1" 200 -
+2026-04-24 13:51:19,627 | INFO | werkzeug | 127.0.0.1 - - [24/Apr/2026 13:51:19] "GET /snapshots/2026-04-24/RTSP/RTSP_抽烟行为_20260424_130322.jpg HTTP/1.1" 200 -
+2026-04-24 13:51:19,627 | INFO | werkzeug | 127.0.0.1 - - [24/Apr/2026 13:51:19] "GET /snapshots/2026-04-24/NVR硬盘录像机接入摄像头/NVR硬盘录像机接入摄像头_抽烟行为_20260424_130322.jpg HTTP/1.1" 200 -
+2026-04-24 13:51:22,579 | INFO | werkzeug | 127.0.0.1 - - [24/Apr/2026 13:51:22] "GET / HTTP/1.1" 200 -
+2026-04-24 13:51:22,585 | WARNING | video_monitor.websocket | WebSocket client disconnected with error: Connection closed: 1001 
+2026-04-24 13:51:22,585 | INFO | video_monitor.websocket | WebSocket client disconnected. Total clients: 0
+2026-04-24 13:51:22,585 | INFO | werkzeug | 127.0.0.1 - - [24/Apr/2026 13:51:22] "GET /ws/alarms HTTP/1.1" 200 -
+2026-04-24 13:51:22,792 | INFO | werkzeug | 127.0.0.1 - - [24/Apr/2026 13:51:22] "[36mGET /snapshots/2026-04-24/NVR硬盘录像机接入摄像头/NVR硬盘录像机接入摄像头_抽烟行为_20260424_130322.jpg HTTP/1.1[0m" 304 -
+2026-04-24 13:51:22,793 | INFO | werkzeug | 127.0.0.1 - - [24/Apr/2026 13:51:22] "[36mGET /snapshots/2026-04-24/RTSP/RTSP_抽烟行为_20260424_130322.jpg HTTP/1.1[0m" 304 -
+2026-04-24 13:51:22,795 | INFO | werkzeug | 127.0.0.1 - - [24/Apr/2026 13:51:22] "[36mGET /static/css/style.css HTTP/1.1[0m" 304 -
+2026-04-24 13:51:22,797 | INFO | werkzeug | 127.0.0.1 - - [24/Apr/2026 13:51:22] "[36mGET /snapshots/2026-04-24/NVR硬盘录像机接入摄像头/NVR硬盘录像机接入摄像头_抽烟行为_20260424_130311.jpg HTTP/1.1[0m" 304 -
+2026-04-24 13:51:22,799 | INFO | werkzeug | 127.0.0.1 - - [24/Apr/2026 13:51:22] "[36mGET /snapshots/2026-04-24/RTSP/RTSP_抽烟行为_20260424_130311.jpg HTTP/1.1[0m" 304 -
+2026-04-24 13:51:22,800 | INFO | werkzeug | 127.0.0.1 - - [24/Apr/2026 13:51:22] "[36mGET /snapshots/2026-04-24/RTSP/RTSP_抽烟行为_20260424_111947.jpg HTTP/1.1[0m" 304 -
+2026-04-24 13:51:22,802 | INFO | werkzeug | 127.0.0.1 - - [24/Apr/2026 13:51:22] "[36mGET /hik_demo/dist/polyfill2.js HTTP/1.1[0m" 304 -
+2026-04-24 13:51:22,804 | INFO | werkzeug | 127.0.0.1 - - [24/Apr/2026 13:51:22] "[36mGET /hik_demo/dist/jsPlugin-1.2.0.min.js HTTP/1.1[0m" 304 -
+2026-04-24 13:51:22,805 | INFO | werkzeug | 127.0.0.1 - - [24/Apr/2026 13:51:22] "[36mGET /static/js/hik_common_player.js HTTP/1.1[0m" 304 -
+2026-04-24 13:51:22,807 | INFO | werkzeug | 127.0.0.1 - - [24/Apr/2026 13:51:22] "[36mGET /static/js/index.js HTTP/1.1[0m" 304 -
+2026-04-24 13:51:22,809 | INFO | werkzeug | 127.0.0.1 - - [24/Apr/2026 13:51:22] "[36mGET /snapshots/2026-04-24/NVR硬盘录像机接入摄像头/NVR硬盘录像机接入摄像头_抽烟行为_20260424_111947.jpg HTTP/1.1[0m" 304 -
+2026-04-24 13:51:22,816 | INFO | werkzeug | 127.0.0.1 - - [24/Apr/2026 13:51:22] "[36mGET /snapshots/2026-04-24/NVR硬盘录像机接入摄像头/NVR硬盘录像机接入摄像头_无反光背心+无安全帽_20260424_111939.jpg HTTP/1.1[0m" 304 -
+2026-04-24 13:51:22,817 | INFO | werkzeug | 127.0.0.1 - - [24/Apr/2026 13:51:22] "[36mGET /snapshots/2026-04-24/RTSP/RTSP_无反光背心+无安全帽_20260424_111939.jpg HTTP/1.1[0m" 304 -
+2026-04-24 13:51:22,820 | INFO | werkzeug | 127.0.0.1 - - [24/Apr/2026 13:51:22] "[36mGET /snapshots/2026-04-24/NVR硬盘录像机接入摄像头/NVR硬盘录像机接入摄像头_抽烟行为_20260424_111938.jpg HTTP/1.1[0m" 304 -
+2026-04-24 13:51:22,828 | INFO | werkzeug | 127.0.0.1 - - [24/Apr/2026 13:51:22] "[36mGET /snapshots/2026-04-24/NVR硬盘录像机接入摄像头/NVR硬盘录像机接入摄像头_抽烟行为_20260424_110846.jpg HTTP/1.1[0m" 304 -
+2026-04-24 13:51:22,844 | INFO | werkzeug | 127.0.0.1 - - [24/Apr/2026 13:51:22] "GET /api/cameras/status HTTP/1.1" 200 -
+2026-04-24 13:51:22,847 | INFO | video_monitor.websocket | WebSocket client connected. Total clients: 1
+2026-04-24 13:51:22,859 | INFO | werkzeug | 127.0.0.1 - - [24/Apr/2026 13:51:22] "[36mGET /hik_demo/dist/playctrl/AudioRenderer.js HTTP/1.1[0m" 304 -
+2026-04-24 13:51:22,859 | INFO | werkzeug | 127.0.0.1 - - [24/Apr/2026 13:51:22] "GET /api/main/playback-config/002 HTTP/1.1" 200 -
+2026-04-24 13:51:22,862 | INFO | werkzeug | 127.0.0.1 - - [24/Apr/2026 13:51:22] "[36mGET /hik_demo/dist/playctrl/SuperRender_10.js HTTP/1.1[0m" 304 -
+2026-04-24 13:51:22,863 | INFO | werkzeug | 127.0.0.1 - - [24/Apr/2026 13:51:22] "[36mGET /hik_demo/dist/playctrl/DecodeWorker.js HTTP/1.1[0m" 304 -
+2026-04-24 13:51:22,865 | INFO | werkzeug | 127.0.0.1 - - [24/Apr/2026 13:51:22] "GET /api/alarms/latest?limit=10 HTTP/1.1" 200 -
+2026-04-24 13:51:22,881 | INFO | werkzeug | 127.0.0.1 - - [24/Apr/2026 13:51:22] "[36mGET /hik_demo/dist/playctrl/Decoder.js HTTP/1.1[0m" 304 -
+2026-04-24 13:51:22,902 | INFO | werkzeug | 127.0.0.1 - - [24/Apr/2026 13:51:22] "[36mGET /hik_demo/dist/playctrl/Decoder.wasm HTTP/1.1[0m" 304 -

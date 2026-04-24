@@ -50,7 +50,7 @@ let currentPlayingCameraId = "";
 let hasScheduledInitialPlayback = false;
 
 document.addEventListener("DOMContentLoaded", () => {
-    overlayCanvas = document.getElementById("main-camera-overlay-canvas");
+    overlayCanvas = document.getElementById("overlayCanvas");
     overlayContext = overlayCanvas ? overlayCanvas.getContext("2d") : null;
 
     bindCameraSwitcher();
@@ -65,8 +65,7 @@ document.addEventListener("DOMContentLoaded", () => {
     window.setInterval(fetchLatestAlarms, 10000);
 
     window.addEventListener("resize", () => {
-        resizeHikPlayer();
-        syncOverlayCanvasSize();
+        syncMainVideoStageSize();
         refreshOverlayDetections();
     });
 });
@@ -163,7 +162,7 @@ async function initHikPlayer() {
             return;
         }
         hikPlayerController = window.HikCommonPlayer.create({
-            containerId: "main-camera-play-window",
+            containerId: "hikPlayerContainer",
             demoBasePath: window.CAMERA_PAGE_CONFIG.hikDemoBasePath,
             onLog(level, message, extra) {
                 if (level === "error") {
@@ -177,8 +176,7 @@ async function initHikPlayer() {
             },
         });
         await hikPlayerController.init();
-        await hikPlayerController.resize();
-        syncOverlayCanvasSize();
+        syncMainVideoStageSize();
         setPlayerOverlayText("海康播放器初始化成功，准备播放...", false);
     } catch (error) {
         console.error("[INDEX_HIK] init failed", error);
@@ -230,7 +228,7 @@ async function startCameraPlayback(cameraId, reason = "manual") {
             playURL: currentPlaybackConfig.play_url
         });
         currentPlayingCameraId = cameraId;
-        syncOverlayCanvasAfterPlayback();
+        syncMainVideoStageAfterPlayback();
         startOverlayPolling();
     } catch (error) {
         const readableError = formatPlayError(error);
@@ -253,6 +251,51 @@ function resizeHikPlayer() {
         return;
     }
     hikPlayerController.resize();
+}
+
+function syncMainVideoStageSize() {
+    const stage = document.getElementById("mainVideoStage");
+    const playerLayer = document.getElementById("hikPlayerContainer");
+    if (!stage || !playerLayer) {
+        return { width: 0, height: 0 };
+    }
+
+    const width = Math.max(1, Math.round(stage.clientWidth));
+    const height = Math.max(1, Math.round(stage.clientHeight));
+    playerLayer.style.width = `${width}px`;
+    playerLayer.style.height = `${height}px`;
+
+    if (overlayCanvas) {
+        overlayCanvas.width = width;
+        overlayCanvas.height = height;
+        overlayCanvas.style.width = `${width}px`;
+        overlayCanvas.style.height = `${height}px`;
+    }
+
+    if (hikPlayerController) {
+        hikPlayerController.resize();
+    }
+
+    return { width, height };
+}
+
+function syncMainVideoStageAfterPlayback() {
+    syncMainVideoStageSize();
+    if (hikPlayerController && typeof hikPlayerController.scheduleResizeSync === "function") {
+        hikPlayerController.scheduleResizeSync([100, 300, 800]);
+    } else {
+        [100, 300, 800].forEach((delay) => {
+            window.setTimeout(() => {
+                syncMainVideoStageSize();
+            }, delay);
+        });
+    }
+    [100, 300, 800].forEach((delay) => {
+        window.setTimeout(() => {
+            syncOverlayCanvasSize();
+            refreshOverlayDetections();
+        }, delay);
+    });
 }
 
 function validatePlaybackConfig(config) {
@@ -289,7 +332,7 @@ function syncOverlayCanvasSize() {
     if (!overlayCanvas) {
         return { width: 0, height: 0 };
     }
-    const container = overlayCanvas.parentElement || overlayCanvas;
+    const container = document.getElementById("mainVideoStage") || overlayCanvas.parentElement || overlayCanvas;
     const rect = container.getBoundingClientRect();
     const width = Math.max(1, Math.round(rect.width));
     const height = Math.max(1, Math.round(rect.height));
@@ -303,7 +346,7 @@ function syncOverlayCanvasSize() {
 function syncOverlayCanvasAfterPlayback() {
     [0, 120, 300, 700].forEach((delay) => {
         window.setTimeout(() => {
-            syncOverlayCanvasSize();
+            syncMainVideoStageSize();
             refreshOverlayDetections();
         }, delay);
     });

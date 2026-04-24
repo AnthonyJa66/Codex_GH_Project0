@@ -2,7 +2,7 @@
 setlocal
 title Smart Video Monitoring Launcher
 
-set "PROJECT_DIR=E:\_Work\CodexProjects\Codex_GH_Project0"
+set "PROJECT_DIR=E:\_Work\CodexProjects\Test1"
 set "APP_URL=http://127.0.0.1:5000"
 
 echo ========================================
