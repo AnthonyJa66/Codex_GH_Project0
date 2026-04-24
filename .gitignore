@@ -1,0 +1,6 @@
+# --- 忽略快照文件夹 ---
+# 忽略根目录下的 snapshots 文件夹及其包含的所有内容
+snapshots/
+
+# 如果你想保险起见，忽略项目中任何位置出现的 snapshots 文件夹
+**/snapshots/
