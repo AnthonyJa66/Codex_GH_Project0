@@ -1,4 +1,4 @@
-﻿import time
+import time
 from datetime import datetime, timezone
 from math import ceil
 from pathlib import Path
@@ -20,6 +20,13 @@ from flask import (
     url_for,
 )
 
+from app.services.fund_service import (
+    FundDataError,
+    DEFAULT_FUND_CODES,
+    format_provider_timestamp,
+    load_fund_trends,
+    normalize_fund_codes,
+)
 from app.utils import (
     aggregate_live_alarm_events,
     format_display_time,
@@ -77,6 +84,40 @@ def index():
     except Exception as exc:
         current_app.logger.exception("Failed to render index page: %s", exc)
         return _json_response(False, "\u9996\u9875\u52a0\u8f7d\u5931\u8d25\u3002", status_code=500)
+
+
+@main_bp.route("/funds", methods=["GET"])
+def funds():
+    return render_template("funds.html", default_codes=DEFAULT_FUND_CODES)
+
+
+@main_bp.route("/api/funds/trends", methods=["GET"])
+def fund_trends():
+    try:
+        fund_codes = normalize_fund_codes(request.args.get("codes"))
+        history_days = _parse_history_days(request.args.get("days"))
+        items = load_fund_trends(fund_codes, history_days=history_days)
+        return _json_response(
+            True,
+            "基金趋势数据获取成功。",
+            {
+                "items": items,
+                "refreshed_at": format_provider_timestamp(),
+            },
+        )
+    except FundDataError as exc:
+        current_app.logger.warning("Failed to load fund trends: %s", exc)
+        return _json_response(False, str(exc), status_code=502)
+    except Exception as exc:
+        current_app.logger.exception("Failed to get fund trends: %s", exc)
+        return _json_response(False, "基金趋势数据获取失败。", status_code=500)
+
+
+def _parse_history_days(raw_days: str | None) -> int:
+    try:
+        return min(90, max(5, int(raw_days or 20)))
+    except ValueError:
+        return 20
 
 
 @main_bp.route("/hik_test", methods=["GET"])

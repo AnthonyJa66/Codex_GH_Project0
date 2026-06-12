@@ -5,22 +5,23 @@ from flask import Flask
 
 from app.config_loader import load_settings
 from app.logger import setup_logging
-from app.routes.camera_routes import camera_bp
-from app.routes.main_routes import main_bp
-from app.routes.ws_routes import init_websocket_routes
-from app.services.alarm_manager import AlarmManager
-from app.services.alarm_repository import SQLiteAlarmRepository
-from app.services.camera_manager import CameraManager
-from app.services.rule_engine import RuleEngine
-from app.services.snapshot_service import AlarmSnapshotService
-from app.services.video_processor import VideoProcessor
-from app.services.websocket_manager import (
-    WebSocketAlarmNotifier,
-    WebSocketConnectionManager,
-)
 
 
 def create_app() -> Flask:
+    from app.routes.camera_routes import camera_bp
+    from app.routes.main_routes import main_bp
+    from app.routes.ws_routes import init_websocket_routes
+    from app.services.alarm_manager import AlarmManager
+    from app.services.alarm_repository import SQLiteAlarmRepository
+    from app.services.camera_manager import CameraManager
+    from app.services.rule_engine import RuleEngine
+    from app.services.snapshot_service import AlarmSnapshotService
+    from app.services.video_processor import VideoProcessor
+    from app.services.websocket_manager import (
+        WebSocketAlarmNotifier,
+        WebSocketConnectionManager,
+    )
+
     app = Flask(__name__)
     app.secret_key = os.environ.get("FLASK_SECRET_KEY", "smart-video-monitor-secret")
 
